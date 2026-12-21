@@ -27,5 +27,5 @@ public class TransferFeeRulesController {
                         .map(transferFeeRulesWebMapper::toFeeRuleResponse)
                         .collect(Collectors.toList()))
                 .build());
-    };
+    }
 }
