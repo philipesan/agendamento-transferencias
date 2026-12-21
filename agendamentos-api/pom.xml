@@ -47,6 +47,15 @@
             <version>${springdoc.version}</version>
         </dependency>
 
+        <!-- Spring Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+
+
         <!-- H2 Database -->
         <dependency>
             <groupId>com.h2database</groupId>
