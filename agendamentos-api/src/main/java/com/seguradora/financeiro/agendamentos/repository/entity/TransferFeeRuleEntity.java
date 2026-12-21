@@ -1,13 +1,11 @@
 package com.seguradora.financeiro.agendamentos.repository.entity;
 
 import java.math.BigDecimal;
-import java.util.Objects;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.Index;
 import javax.persistence.Table;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
@@ -16,12 +14,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(
-        name = "transfer_fee_rule",
-        indexes = {
-                @Index(name = "idx_fee_rule_days", columnList = "min_days, max_days")
-        }
-)
+@Table(name = "transfer_fee_rule")
 @Getter
 @Setter
 @NoArgsConstructor

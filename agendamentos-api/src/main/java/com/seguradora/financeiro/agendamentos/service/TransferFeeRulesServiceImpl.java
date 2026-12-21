@@ -4,11 +4,10 @@ import com.seguradora.financeiro.agendamentos.repository.TransferFeeRuleReposito
 import com.seguradora.financeiro.agendamentos.service.mapper.TransferFeeRuleMapper;
 import java.util.List;
 import java.util.stream.Collectors;
-
 import lombok.RequiredArgsConstructor;
-import org.springframework.stereotype.Component;
+import org.springframework.stereotype.Service;
 
-@Component
+@Service
 @RequiredArgsConstructor
 public class TransferFeeRulesServiceImpl implements TransferFeeRulesService {
   private final TransferFeeRuleMapper transferFeeRuleMapper;

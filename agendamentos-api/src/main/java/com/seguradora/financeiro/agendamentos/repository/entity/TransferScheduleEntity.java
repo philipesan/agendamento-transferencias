@@ -9,7 +9,6 @@ import javax.persistence.ForeignKey;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.Index;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
@@ -20,19 +19,13 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 @Entity
-@Table(
-        name = "transfer",
-        indexes = {
-                @Index(name = "idx_transfer_destination_account", columnList = "destination_account"),
-                @Index(name = "idx_transfer_scheduling_date", columnList = "scheduling_date")
-        }
-)
+@Table(name = "transfer")
 @Getter
 @Setter
 @NoArgsConstructor
 @AllArgsConstructor
 @Builder
-public class TransferEntity {
+public class TransferScheduleEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,20 +34,18 @@ public class TransferEntity {
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(
             name = "source_account",
-            referencedColumnName = "account_number",
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_transfer_source_account")
     )
-    private AccountHolderEntity sourceAccount;
+    private AccountEntity sourceAccount;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(
             name = "destination_account",
-            referencedColumnName = "account_number",
             nullable = false,
             foreignKey = @ForeignKey(name = "fk_transfer_destination_account")
     )
-    private AccountHolderEntity destinationAccount;
+    private AccountEntity destinationAccount;
 
     @Column(name = "amount", nullable = false, precision = 19, scale = 2)
     private BigDecimal amount;

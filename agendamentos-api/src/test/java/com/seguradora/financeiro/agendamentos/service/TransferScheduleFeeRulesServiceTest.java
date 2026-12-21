@@ -1,8 +1,8 @@
-package com.seguradora.financeiro.agendamentos.service.fixtures;
+package com.seguradora.financeiro.agendamentos.service;
 
 import com.seguradora.financeiro.agendamentos.repository.TransferFeeRuleRepository;
 import com.seguradora.financeiro.agendamentos.repository.entity.TransferFeeRuleEntity;
-import com.seguradora.financeiro.agendamentos.service.TransferFeeRulesServiceImpl;
+import com.seguradora.financeiro.agendamentos.service.fixtures.FeeRuleFixture;
 import com.seguradora.financeiro.agendamentos.service.mapper.TransferFeeRuleMapper;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -22,7 +22,7 @@ import static org.mockito.Mockito.times;
 
 @ExtendWith(MockitoExtension.class)
 @DisplayName("TransferFeeRulesServiceTest")
-public class TransferFeeRulesServiceTest {
+public class TransferScheduleFeeRulesServiceTest {
     @Mock
     TransferFeeRuleRepository transferFeeRuleRepository;
 
