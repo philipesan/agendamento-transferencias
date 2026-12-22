@@ -14,8 +14,16 @@ export function useTransferStatement() {
     const page = ref(0)
     const rows = ref(10)
     const totalRecords = ref(0)
-
     const filters = ref<TransferFilters>({})
+
+    const sortFields: Record<string, string> = {
+        sourceAccountNumber: 'sourceAccount.accountNumber',
+        destinationAccountNumber: 'destinationAccount.accountNumber',
+        amount: 'amount',
+        fee: 'fee',
+        transferDate: 'transferDate',
+        schedulingDate: 'schedulingDate'
+    }
 
     async function loadTransfers() {
         loading.value = true
@@ -43,6 +51,26 @@ export function useTransferStatement() {
         await loadTransfers()
     }
 
+    async function changeSort(event: { sortField?: string; sortOrder?: number | null }) {
+        const newSortField = event.sortField
+        const newSortOrder = event.sortOrder === 1 ? 1 : event.sortOrder === -1 ? -1 : null
+
+        if (!newSortOrder) {
+            filters.value.sort = undefined
+            page.value = 0
+
+            await loadTransfers()
+            return
+        }
+
+        if (!newSortField || !sortFields[newSortField]) return
+
+        filters.value.sort = `${sortFields[newSortField]},${newSortOrder === 1 ? 'asc' : 'desc'}`
+        page.value = 0
+
+        await loadTransfers()
+    }
+
     function formatDate(date: Date | null) {
         if (!date) return undefined
 
@@ -58,6 +86,7 @@ export function useTransferStatement() {
         const [startSchedulingDate, endSchedulingDate] = newFilters.schedulingDateRange
 
         filters.value = {
+            sort: filters.value.sort,
             sourceAccount: newFilters.sourceAccount || undefined,
             destinationAccount: newFilters.destinationAccount || undefined,
             startSchedulingDate: formatDate(startSchedulingDate),
@@ -71,7 +100,7 @@ export function useTransferStatement() {
     }
 
     async function clearFilters() {
-        filters.value = {}
+        filters.value = { sort: filters.value.sort }
         page.value = 0
 
         await loadTransfers()
@@ -85,6 +114,7 @@ export function useTransferStatement() {
         totalRecords,
         loadTransfers,
         changePage,
+        changeSort,
         search,
         clearFilters
     }

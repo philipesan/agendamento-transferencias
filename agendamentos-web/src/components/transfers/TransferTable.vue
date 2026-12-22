@@ -14,6 +14,7 @@ defineProps<{
 
 const emit = defineEmits<{
   page: [event: { page: number; rows: number }]
+  sort: [event: { sortField?: string; sortOrder?: number | null }]
 }>()
 
 const dateFormatter = new Intl.DateTimeFormat('pt-BR', {
@@ -45,13 +46,15 @@ function formatDate(value?: string) {
       :first="first"
       :lazy="true"
       :paginator="true"
+      removableSort
       dataKey="id"
       @page="emit('page', $event)"
+      @sort="emit('sort', $event)"
   >
-    <Column field="sourceAccountNumber" header="Conta de origem" />
-    <Column field="destinationAccountNumber" header="Conta de destino" />
+    <Column field="sourceAccountNumber" header="Conta de origem" sortable />
+    <Column field="destinationAccountNumber" header="Conta de destino" sortable />
 
-    <Column field="amount" header="Valor">
+    <Column field="amount" header="Valor" sortable>
       <template #body="{ data }">
         {{ data.amount.toLocaleString('pt-BR', {
         style: 'currency',
@@ -60,7 +63,7 @@ function formatDate(value?: string) {
       </template>
     </Column>
 
-    <Column field="fee" header="Taxa">
+    <Column field="fee" header="Taxa" sortable>
       <template #body="{ data }">
         {{ data.fee.toLocaleString('pt-BR', {
         style: 'currency',
@@ -69,13 +72,13 @@ function formatDate(value?: string) {
       </template>
     </Column>
 
-    <Column field="transferDate" header="Data da transferência">
+    <Column field="transferDate" header="Data da transferência" sortable>
       <template #body="{ data }">
         {{ formatDate(data.transferDate) }}
       </template>
     </Column>
 
-    <Column field="schedulingDate" header="Data do agendamento">
+    <Column field="schedulingDate" header="Data do agendamento" sortable>
       <template #body="{ data }">
         {{ formatDate(data.schedulingDate) }}
       </template>
