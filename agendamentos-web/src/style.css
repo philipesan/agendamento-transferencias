@@ -1,0 +1,288 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f1f4f9;
+  color: #172b4d;
+}
+
+.app-container {
+  min-height: 100vh;
+}
+
+/* Header */
+
+.app-header {
+  background: #123653;
+  color: #fff;
+  padding: 20px 32px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.header-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.brand-icon {
+  font-size: 42px;
+}
+
+.brand-divider {
+  height: 50px;
+  width: 1px;
+  background: rgba(255,255,255,0.5);
+}
+
+.brand h1 {
+  font-size: 25px;
+  margin: 0 0 6px;
+}
+
+.brand p {
+  margin: 0;
+  color: #d5e1ed;
+  font-size: 15px;
+}
+
+.new-transfer-button {
+  background: #0876ad !important;
+  border-color: #0876ad !important;
+}
+
+/* Main */
+
+.main-content {
+  padding: 36px 30px;
+}
+
+.dashboard-card {
+  border: 1px solid #dce3ed;
+  border-radius: 10px;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #123f69;
+  font-size: 24px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.section-title i {
+  font-size: 28px;
+}
+
+/* Filters */
+
+.filters-container {
+  display: grid;
+  grid-template-columns: 1.15fr 1.15fr 0.8fr 0.8fr auto;
+  gap: 16px;
+  align-items: end;
+  background: #f5f7fb;
+  border: 1px solid #dce4ef;
+  border-radius: 8px;
+  padding: 18px;
+  margin-bottom: 30px;
+}
+
+.filter-field,
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.filter-field label,
+.form-field label {
+  font-size: 14px;
+  font-weight: 700;
+  color: #183653;
+}
+
+.filter-field input,
+.filter-field .p-datepicker,
+.form-field input,
+.form-field .p-datepicker,
+.form-field .p-inputnumber {
+  width: 100%;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-button,
+.confirm-button {
+  background: #07558b !important;
+  border-color: #07558b !important;
+}
+
+.clear-button {
+  color: #16466c !important;
+}
+
+/* Table */
+
+.transfers-table {
+  margin-top: 10px;
+}
+
+.transfers-table .p-datatable-thead > tr > th {
+  background: #eaf0f7;
+  color: #173c5e;
+  font-weight: 700;
+  padding: 16px 12px;
+}
+
+.transfers-table .p-datatable-tbody > tr > td {
+  padding: 16px 12px;
+}
+
+/* Dialog */
+
+.transfer-dialog {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dialog-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  color: #123f69;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.dialog-title i {
+  font-size: 26px;
+}
+
+.dialog-close {
+  color: #536174;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.transfer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 24px;
+}
+
+.form-field label span {
+  color: #e53935;
+}
+
+.form-field .p-inputtext,
+.form-field .p-inputnumber,
+.form-field .p-datepicker {
+  width: 100%;
+}
+
+.fee-preview {
+  display: flex;
+  gap: 18px;
+  background: #e8f1ff;
+  border: 1px solid #a9caff;
+  border-radius: 9px;
+  padding: 18px;
+  color: #104d86;
+}
+
+.fee-icon {
+  font-size: 27px;
+  color: #2674d9;
+}
+
+.fee-content strong {
+  font-size: 17px;
+}
+
+.fee-content h2 {
+  font-size: 30px;
+  margin: 8px 0;
+}
+
+.fee-content p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  border-top: 1px solid #e3e8ef;
+  padding-top: 16px;
+}
+
+.cancel-button {
+  color: #07558b !important;
+  border-color: #07558b !important;
+}
+
+/* Responsive */
+
+@media (max-width: 1100px) {
+  .filters-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .filter-actions {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 650px) {
+  .app-header {
+    padding: 20px;
+  }
+
+  .header-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  .filters-container,
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-actions {
+    grid-column: auto;
+  }
+
+  .transfers-table {
+    overflow-x: auto;
+  }
+}
