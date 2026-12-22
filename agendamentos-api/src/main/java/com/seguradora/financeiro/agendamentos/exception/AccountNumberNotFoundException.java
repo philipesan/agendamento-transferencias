@@ -8,7 +8,7 @@ public class AccountNumberNotFoundException extends RuntimeException {
     private final String accountNumber;
 
     public AccountNumberNotFoundException(String accountNumber) {
-        super("Account Not Found: " + accountNumber);
+        super("Conta não encontrada: " + accountNumber);
         this.accountNumber = accountNumber;
     }
 }

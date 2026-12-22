@@ -31,7 +31,7 @@ http.interceptors.response.use(
                     `Erro HTTP ${error.response.status}.`
             }
         } else if (error.request) {
-            message = 'Não foi possível conectar ao servidor. Verifique sua conexão.'
+            message = 'Não foi possível realizar a operação. Verifique sua conexão.'
         }
 
         notifyApiError(message)

@@ -26,7 +26,7 @@ public class TransferStatementParamsDTO {
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate endTransferDate;
 
-    @AssertTrue(message = "The start date cannot be after the end date")
+    @AssertTrue(message = "A data inicial não pode ser posterior à data final.")
     public boolean isValidDateRange() {
         return isValidRange(startSchedulingDate, endSchedulingDate)
                 && isValidRange(startTransferDate, endTransferDate);
