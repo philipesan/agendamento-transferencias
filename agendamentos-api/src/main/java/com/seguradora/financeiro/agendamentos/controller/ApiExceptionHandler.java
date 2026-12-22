@@ -7,6 +7,8 @@ import java.util.HashMap;
 import java.util.Map;
 import javax.security.auth.login.AccountNotFoundException;
 import javax.servlet.http.HttpServletRequest;
+
+import com.seguradora.financeiro.agendamentos.exception.AccountNumberNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -136,9 +138,9 @@ public class ApiExceptionHandler {
         );
     }
 
-    @ExceptionHandler(AccountNotFoundException.class)
-    public ResponseEntity<ApiErrorDTO> handleAccountNotFoundException(
-            AccountNotFoundException exception,
+    @ExceptionHandler(AccountNumberNotFoundException.class)
+    public ResponseEntity<ApiErrorDTO> handleAccountNumberNotFoundException(
+            AccountNumberNotFoundException exception,
             HttpServletRequest request) {
 
         log.warn("AccountNotFound exception: {}", exception.getMessage());

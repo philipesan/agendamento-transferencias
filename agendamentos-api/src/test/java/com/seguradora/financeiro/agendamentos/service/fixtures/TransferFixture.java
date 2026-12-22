@@ -6,15 +6,25 @@ import java.time.LocalDate;
 
 public class TransferFixture {
 
+    public static final Long ID = 1L;
+    public static final BigDecimal AMOUNT = new BigDecimal("1000.00");
+    public static final BigDecimal FEE = new BigDecimal("28.00");
+
+    public static final LocalDate TRANSFER_DATE =
+            LocalDate.of(2026, 12, 21);
+
+    public static final LocalDate SCHEDULING_DATE =
+            LocalDate.of(2026, 12, 21);
+
     public static TransferScheduleEntity transfer01() {
         return TransferScheduleEntity.builder()
-                .id(1L)
+                .id(ID)
                 .sourceAccount(AccountFixture.account01())
                 .destinationAccount(AccountFixture.account02())
-                .amount(new BigDecimal("1000.00"))
-                .fee(new BigDecimal("28.00"))
-                .transferDate(LocalDate.of(2026, 12, 21))
-                .schedulingDate(LocalDate.of(2026, 12, 21))
+                .amount(AMOUNT)
+                .fee(FEE)
+                .transferDate(TRANSFER_DATE)
+                .schedulingDate(SCHEDULING_DATE)
                 .build();
     }
 }
