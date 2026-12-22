@@ -19,9 +19,9 @@ public final class TransferFeeCalculator {
             BigDecimal fixedFee,
             BigDecimal percentage) {
 
-        Objects.requireNonNull(amount, "Amount cannot be null");
-        Objects.requireNonNull(fixedFee, "Fixed fee cannot be null");
-        Objects.requireNonNull(percentage, "Percentage cannot be null");
+        Objects.requireNonNull(amount, "O valor não pode ser nulo");
+        Objects.requireNonNull(fixedFee, "A tarifa fixa não pode ser nula");
+        Objects.requireNonNull(percentage, "O percentual não pode ser nulo");
 
         BigDecimal percentageFee = amount.multiply(percentage);
 

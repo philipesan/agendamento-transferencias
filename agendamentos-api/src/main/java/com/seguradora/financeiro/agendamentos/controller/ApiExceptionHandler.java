@@ -5,10 +5,11 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.HashMap;
 import java.util.Map;
-import javax.security.auth.login.AccountNotFoundException;
 import javax.servlet.http.HttpServletRequest;
 
 import com.seguradora.financeiro.agendamentos.exception.AccountNumberNotFoundException;
+import com.seguradora.financeiro.agendamentos.exception.InvalidTransferAccountsException;
+import com.seguradora.financeiro.agendamentos.exception.TransferFeeRuleNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;
@@ -48,8 +49,8 @@ public class ApiExceptionHandler {
 
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
-                "Validation Error",
-                "One or more fields contain invalid values.",
+                "Erro de validação",
+                "Um ou mais campos contêm valores inválidos.",
                 errors,
                 request
         );
@@ -64,12 +65,12 @@ public class ApiExceptionHandler {
             Exception exception,
             HttpServletRequest request) {
 
-        log.warn("Invalid request: {}", exception.getMessage());
+        log.warn("Requisição inválida: {}", exception.getMessage());
 
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
-                "Bad Request",
-                "The provided parameters are invalid or malformed.",
+                "Requisição inválida",
+                "Os parâmetros fornecidos são inválidos ou estão malformados.",
                 null,
                 request
         );
@@ -95,9 +96,9 @@ public class ApiExceptionHandler {
                         || "startTransferDate".equals(error.getField())
                         || "endTransferDate".equals(error.getField())) {
 
-                    message = "Invalid date format. Expected format: yyyy-MM-dd.";
+                    message = "Formato de data inválido. Formato esperado: yyyy-MM-dd.";
                 } else {
-                    message = "Invalid value for this field.";
+                    message = "Valor inválido para este campo.";
                 }
 
             } else {
@@ -113,8 +114,8 @@ public class ApiExceptionHandler {
 
         return buildResponse(
                 HttpStatus.BAD_REQUEST,
-                "Invalid Request Parameters",
-                "One or more request parameters contain invalid values.",
+                "Parâmetros de requisição inválidos",
+                "Um ou mais parâmetros da requisição contêm valores inválidos.",
                 errors,
                 request
         );
@@ -133,8 +134,8 @@ public class ApiExceptionHandler {
 
         return buildResponse(
                 HttpStatus.INTERNAL_SERVER_ERROR,
-                "Internal Server Error",
-                "An unexpected error occurred while processing the request.",
+                "Erro interno do servidor",
+                "Ocorreu um erro inesperado ao processar a requisição.",
                 null,
                 request
         );
@@ -145,11 +146,43 @@ public class ApiExceptionHandler {
             AccountNumberNotFoundException exception,
             HttpServletRequest request) {
 
-        log.warn("AccountNotFound exception: {}", exception.getMessage());
+        log.warn("Exceção de conta não encontrada: {}", exception.getMessage());
 
         return buildResponse(
                 HttpStatus.UNPROCESSABLE_ENTITY,
-                "Account Not Found",
+                "Conta não encontrada",
+                exception.getMessage(),
+                null,
+                request
+        );
+    }
+
+    @ExceptionHandler(TransferFeeRuleNotFoundException.class)
+    public ResponseEntity<ApiErrorDTO> handleTransferFeeRuleNotFoundException(
+            TransferFeeRuleNotFoundException exception,
+            HttpServletRequest request) {
+
+        log.warn("Regra de tarifa de transferência não encontrada: {}", exception.getMessage());
+
+        return buildResponse(
+                HttpStatus.UNPROCESSABLE_ENTITY,
+                "Regra de tarifa de transferência não encontrada",
+                exception.getMessage(),
+                null,
+                request
+        );
+    }
+
+    @ExceptionHandler(InvalidTransferAccountsException.class)
+    public ResponseEntity<ApiErrorDTO> handleInvalidTransferAccountsException(
+            InvalidTransferAccountsException exception,
+            HttpServletRequest request) {
+
+        log.warn("Contas de transferência inválidas: {}", exception.getMessage());
+
+        return buildResponse(
+                HttpStatus.UNPROCESSABLE_ENTITY,
+                "Contas de transferência inválidas",
                 exception.getMessage(),
                 null,
                 request
