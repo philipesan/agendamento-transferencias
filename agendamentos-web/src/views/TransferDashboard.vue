@@ -1,55 +1,65 @@
 <script setup lang="ts">
-  import { ref, onMounted  } from 'vue';
+  import { onMounted, ref } from 'vue';
   import { transferService } from '@/services/transferService'
-  import type { TransferFeeRule } from '@/types/transfer'
+  import type { TransferFeeRule, TransferFilterForm } from '@/types/transfer'
+
+  import TransferFilters from '@/components/transfers/TransferFilters.vue'
+  import TransferTable from '@/components/transfers/TransferTable.vue'
+
+  import { useTransferStatement } from '@/composables/transfers/useTransferStatement.ts'
 
   import Button from 'primevue/button';
   import Card from 'primevue/card';
   import InputText from 'primevue/inputtext';
   import DatePicker from 'primevue/datepicker';
   import InputNumber from 'primevue/inputnumber';
-  import DataTable from 'primevue/datatable';
-  import Column from 'primevue/column';
   import Dialog from 'primevue/dialog';
+
+  const showTransferDialog = ref(false)
 
   const feeRules = ref<TransferFeeRule[]>([])
 
   async function loadFeeRules() {
-    feeRules.value = await transferService.findFeeRules()
+    try {
+      feeRules.value = await transferService.findFeeRules()
+    } catch {
+      // O interceptor do Axios já apresenta a notificação de erro.
+    }
   }
 
   onMounted(loadFeeRules)
 
-  // Dados estáticos para composição do layout
-  const transfers = ref([
-    {
-      id: 1,
-      sourceAccount: '0123456789',
-      destinationAccount: '9876543210',
-      amount: 1000.00,
-      fee: 28.00,
-      transferDate: '21/12/2026',
-      schedulingDate: '21/12/2026 14:32'
-    },
-    {
-      id: 2,
-      sourceAccount: '1111111111',
-      destinationAccount: '2222222222',
-      amount: 500.00,
-      fee: 12.00,
-      transferDate: '29/12/2026',
-      schedulingDate: '21/12/2026 13:45'
-    },
-    {
-      id: 3,
-      sourceAccount: '3333333333',
-      destinationAccount: '4444444444',
-      amount: 2500.00,
-      fee: 82.00,
-      transferDate: '05/01/2027',
-      schedulingDate: '20/12/2026 18:20'
+  const {
+    transfers,
+    loading,
+    page,
+    rows,
+    totalRecords,
+    loadTransfers,
+    changePage,
+    search,
+    clearFilters
+  } = useTransferStatement()
+
+  const filterForm = ref<TransferFilterForm>({
+    sourceAccount: '',
+    destinationAccount: '',
+    transferDateRange: [],
+    schedulingDateRange: []
+  })
+
+  function resetFilters() {
+    filterForm.value = {
+      sourceAccount: '',
+      destinationAccount: '',
+      transferDateRange: [],
+      schedulingDateRange: []
     }
-  ]);
+
+    clearFilters()
+  }
+
+  onMounted(loadTransfers)
 </script>
 
 <template>
@@ -73,6 +83,7 @@
             label="Nova transferência"
             icon="pi pi-plus"
             class="new-transfer-button"
+            @click="showTransferDialog = true"
         />
       </div>
     </header>
@@ -90,124 +101,27 @@
         </template>
 
         <template #content>
+          <TransferFilters
+              v-model="filterForm"
+              @search="search"
+              @clear="resetFilters"
+          />
 
-          <!-- Filters -->
-          <div class="filters-container">
-
-            <div class="filter-field">
-              <label>Conta de origem</label>
-              <InputText
-                  placeholder="Digite a conta (10 dígitos)"
-                  maxlength="10"
-              />
-            </div>
-
-            <div class="filter-field">
-              <label>Conta de destino</label>
-              <InputText
-                  placeholder="Digite a conta (10 dígitos)"
-                  maxlength="10"
-              />
-            </div>
-
-            <div class="filter-field">
-              <label>Data do agendamento</label>
-              <DatePicker
-                  placeholder="dd/mm/aaaa"
-                  dateFormat="dd/mm/yy"
-                  showIcon
-              />
-            </div>
-
-            <div class="filter-field">
-              <label>Até</label>
-              <DatePicker
-                  placeholder="dd/mm/aaaa"
-                  dateFormat="dd/mm/yy"
-                  showIcon
-              />
-            </div>
-
-            <div class="filter-actions">
-              <Button
-                  label="Pesquisar"
-                  icon="pi pi-search"
-                  class="search-button"
-              />
-
-              <Button
-                  label="Limpar"
-                  icon="pi pi-refresh"
-                  text
-                  class="clear-button"
-              />
-            </div>
-
-          </div>
-
-          <!-- Transfers Table -->
-          <DataTable
-              :value="transfers"
-              dataKey="id"
-              paginator
-              :rows="10"
-              :rowsPerPageOptions="[10, 20, 50]"
-              paginatorTemplate="CurrentPageReport PrevPageLink PageLinks NextPageLink"
-              currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} agendamentos"
-              class="transfers-table"
-          >
-            <Column
-                field="sourceAccount"
-                header="Conta de origem"
-            />
-
-            <Column
-                field="destinationAccount"
-                header="Conta de destino"
-            />
-
-            <Column
-                field="amount"
-                header="Valor"
-            >
-              <template #body="{ data }">
-                {{ data.amount.toLocaleString('pt-BR', {
-                style: 'currency',
-                currency: 'BRL'
-              }) }}
-              </template>
-            </Column>
-
-            <Column
-                field="fee"
-                header="Taxa"
-            >
-              <template #body="{ data }">
-                {{ data.fee.toLocaleString('pt-BR', {
-                style: 'currency',
-                currency: 'BRL'
-              }) }}
-              </template>
-            </Column>
-
-            <Column
-                field="transferDate"
-                header="Data da transferência"
-            />
-
-            <Column
-                field="schedulingDate"
-                header="Agendado em"
-            />
-          </DataTable>
-
+          <TransferTable
+              :transfers="transfers"
+              :loading="loading"
+              :total-records="totalRecords"
+              :rows="rows"
+              :first="page * rows"
+              @page="changePage"
+          />
         </template>
       </Card>
     </main>
 
     <!-- Static transfer dialog -->
     <Dialog
-        :visible="true"
+        v-model:visible="showTransferDialog"
         modal
         :draggable="false"
         :closable="true"
@@ -279,6 +193,7 @@
               label="Cancelar"
               outlined
               class="cancel-button"
+              @click="showTransferDialog = false"
           />
 
           <Button

@@ -19,7 +19,12 @@ export const transferService = {
 
         const response = await http.get<TransferPageResponse>(
             BASE_URL,
-            { params: filters }
+            {
+                params: filters,
+                headers: {
+                    Accept: 'application/json'
+                }
+            }
         )
 
         return response.data

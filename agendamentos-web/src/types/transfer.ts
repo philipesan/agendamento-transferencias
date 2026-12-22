@@ -30,11 +30,20 @@ export interface TransferScheduleRequest {
 export interface TransferFilters {
     sourceAccount?: string
     destinationAccount?: string
-    startDate?: string
-    endDate?: string
+    startSchedulingDate?: string
+    endSchedulingDate?: string
+    startTransferDate?: string
+    endTransferDate?: string
     page?: number
     size?: number
     sort?: string
+}
+
+export interface TransferFilterForm {
+    sourceAccount: string
+    destinationAccount: string
+    transferDateRange: Date[]
+    schedulingDateRange: Date[]
 }
 
 export interface TransferFeeRule {
