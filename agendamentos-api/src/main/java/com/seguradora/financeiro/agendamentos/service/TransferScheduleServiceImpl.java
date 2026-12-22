@@ -55,8 +55,10 @@ public class TransferScheduleServiceImpl implements TransferScheduleService{
         return transferScheduleRepository.findStatement(
                         sourceAccountId,
                         destinationAccountId,
-                        params.getStartDate(),
-                        params.getEndDate(),
+                        params.getStartSchedulingDate(),
+                        params.getEndSchedulingDate(),
+                        params.getStartTransferDate(),
+                        params.getEndTransferDate(),
                         pageable
                 )
                 .map(transferScheduleMapper::toTransferSchedule);

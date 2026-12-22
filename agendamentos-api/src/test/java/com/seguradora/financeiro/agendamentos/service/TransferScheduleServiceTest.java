@@ -87,8 +87,10 @@ class TransferScheduleServiceTest {
             given(transferScheduleRepository.findStatement(
                     sourceAccount.getId(),
                     null,
-                    params.getStartDate(),
-                    params.getEndDate(),
+                    params.getStartSchedulingDate(),
+                    params.getEndSchedulingDate(),
+                    params.getStartTransferDate(),
+                    params.getEndTransferDate(),
                     pageable
             )).willReturn(new PageImpl<>(List.of(transferEntity), pageable, 1));
 
@@ -107,8 +109,10 @@ class TransferScheduleServiceTest {
                     .findStatement(
                             sourceAccount.getId(),
                             null,
-                            params.getStartDate(),
-                            params.getEndDate(),
+                            params.getStartSchedulingDate(),
+                            params.getEndSchedulingDate(),
+                            params.getStartTransferDate(),
+                            params.getEndTransferDate(),
                             pageable
                     );
 
@@ -139,8 +143,10 @@ class TransferScheduleServiceTest {
             given(transferScheduleRepository.findStatement(
                     sourceAccount.getId(),
                     destinationAccount.getId(),
-                    params.getStartDate(),
-                    params.getEndDate(),
+                    params.getStartSchedulingDate(),
+                    params.getEndSchedulingDate(),
+                    params.getStartTransferDate(),
+                    params.getEndTransferDate(),
                     pageable
             )).willReturn(new PageImpl<>(List.of(transferEntity), pageable, 1));
 
@@ -162,8 +168,10 @@ class TransferScheduleServiceTest {
                     .findStatement(
                             sourceAccount.getId(),
                             destinationAccount.getId(),
-                            params.getStartDate(),
-                            params.getEndDate(),
+                            params.getStartSchedulingDate(),
+                            params.getEndSchedulingDate(),
+                            params.getStartTransferDate(),
+                            params.getEndTransferDate(),
                             pageable
                     );
 

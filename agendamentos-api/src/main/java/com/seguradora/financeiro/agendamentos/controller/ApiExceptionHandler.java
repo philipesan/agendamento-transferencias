@@ -90,8 +90,10 @@ public class ApiExceptionHandler {
                     && error.getCode() != null
                     && error.getCode().startsWith("typeMismatch")) {
 
-                if ("startDate".equals(error.getField())
-                        || "endDate".equals(error.getField())) {
+                if ("startSchedulingDate".equals(error.getField())
+                        || "endSchedulingDate".equals(error.getField())
+                        || "startTransferDate".equals(error.getField())
+                        || "endTransferDate".equals(error.getField())) {
 
                     message = "Invalid date format. Expected format: yyyy-MM-dd.";
                 } else {

@@ -18,24 +18,40 @@ public interface TransferScheduleRepository extends JpaRepository<TransferSchedu
                     "SELECT t FROM TransferScheduleEntity t " +
                             "JOIN FETCH t.sourceAccount " +
                             "JOIN FETCH t.destinationAccount " +
-                            "WHERE t.sourceAccount.id = :sourceAccount " +
+                            "WHERE (:sourceAccount IS NULL OR " +
+                            "t.sourceAccount.id = :sourceAccount) " +
                             "AND (:destinationAccount IS NULL OR " +
                             "t.destinationAccount.id = :destinationAccount) " +
-                            "AND (:startDate IS NULL OR t.schedulingDate >= :startDate) " +
-                            "AND (:endDate IS NULL OR t.schedulingDate <= :endDate)",
+                            "AND (:startSchedulingDate IS NULL OR " +
+                            "t.schedulingDate >= :startSchedulingDate) " +
+                            "AND (:endSchedulingDate IS NULL OR " +
+                            "t.schedulingDate <= :endSchedulingDate) " +
+                            "AND (:startTransferDate IS NULL OR " +
+                            "t.transferDate >= :startTransferDate) " +
+                            "AND (:endTransferDate IS NULL OR " +
+                            "t.transferDate <= :endTransferDate)",
             countQuery =
                     "SELECT COUNT(t) FROM TransferScheduleEntity t " +
-                            "WHERE t.sourceAccount.id = :sourceAccount " +
+                            "WHERE (:sourceAccount IS NULL OR " +
+                            "t.sourceAccount.id = :sourceAccount) " +
                             "AND (:destinationAccount IS NULL OR " +
                             "t.destinationAccount.id = :destinationAccount) " +
-                            "AND (:startDate IS NULL OR t.schedulingDate >= :startDate) " +
-                            "AND (:endDate IS NULL OR t.schedulingDate <= :endDate)"
+                            "AND (:startSchedulingDate IS NULL OR " +
+                            "t.schedulingDate >= :startSchedulingDate) " +
+                            "AND (:endSchedulingDate IS NULL OR " +
+                            "t.schedulingDate <= :endSchedulingDate) " +
+                            "AND (:startTransferDate IS NULL OR " +
+                            "t.transferDate >= :startTransferDate) " +
+                            "AND (:endTransferDate IS NULL OR " +
+                            "t.transferDate <= :endTransferDate)"
     )
     Page<TransferScheduleEntity> findStatement(
             @Param("sourceAccount") Long sourceAccount,
             @Param("destinationAccount") Long destinationAccount,
-            @Param("startDate") LocalDate startDate,
-            @Param("endDate") LocalDate endDate,
+            @Param("startSchedulingDate") LocalDate startSchedulingDate,
+            @Param("endSchedulingDate") LocalDate endSchedulingDate,
+            @Param("startTransferDate") LocalDate startTransferDate,
+            @Param("endTransferDate") LocalDate endTransferDate,
             Pageable pageable
     );
 }

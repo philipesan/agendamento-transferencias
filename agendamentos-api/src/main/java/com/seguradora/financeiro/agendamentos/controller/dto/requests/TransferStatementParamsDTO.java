@@ -15,18 +15,25 @@ public class TransferStatementParamsDTO {
     private String destinationAccount;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    private LocalDate startDate;
+    private LocalDate startSchedulingDate;
 
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
-    private LocalDate endDate;
+    private LocalDate endSchedulingDate;
 
-    @AssertTrue(message = "The start date cannot be lower than the end date")
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate startTransferDate;
+
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
+    private LocalDate endTransferDate;
+
+    @AssertTrue(message = "The start date cannot be after the end date")
     public boolean isValidDateRange() {
-        if (startDate == null || endDate == null) {
-            return true;
-        }
+        return isValidRange(startSchedulingDate, endSchedulingDate)
+                && isValidRange(startTransferDate, endTransferDate);
+    }
 
-        return !startDate.isAfter(endDate);
+    private boolean isValidRange(LocalDate startDate, LocalDate endDate) {
+        return startDate == null || endDate == null || !startDate.isAfter(endDate);
     }
 
     public void setDestinationAccount(String destinationAccount) {
