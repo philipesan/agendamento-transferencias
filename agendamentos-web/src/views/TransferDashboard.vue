@@ -21,6 +21,7 @@
     totalRecords,
     loadTransfers,
     changePage,
+    changeSort,
     search,
     clearFilters
   } = useTransferStatement()
@@ -97,6 +98,7 @@
               :rows="rows"
               :first="page * rows"
               @page="changePage"
+              @sort="changeSort"
           />
         </template>
       </Card>

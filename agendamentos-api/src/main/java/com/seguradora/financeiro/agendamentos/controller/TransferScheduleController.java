@@ -7,8 +7,10 @@ import com.seguradora.financeiro.agendamentos.controller.dto.response.TransferRe
 import com.seguradora.financeiro.agendamentos.controller.mapper.TransferWebMapper;
 import com.seguradora.financeiro.agendamentos.service.TransferScheduleServiceImpl;
 import javax.validation.Valid;
+import java.util.Objects;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.data.web.PageableDefault;
@@ -37,7 +39,7 @@ public class TransferScheduleController {
 
     Page<TransferResponseDTO> response =
         transferScheduleService
-            .getStatement(params, pageable)
+            .getStatement(params, withStableSort(pageable))
             .map(transferWebMapper::toTransferResponseDTO);
 
     return ResponseEntity.ok(PageResponseDTO.fromPage(response));
@@ -50,5 +52,16 @@ public class TransferScheduleController {
     return ResponseEntity.status(HttpStatus.CREATED)
         .body(
             transferWebMapper.toTransferResponseDTO(transferScheduleService.schedule(requestDTO)));
+  }
+
+  private Pageable withStableSort(Pageable pageable) {
+    if (Objects.nonNull(pageable.getSort().getOrderFor("id"))) {
+      return pageable;
+    }
+
+    return PageRequest.of(
+        pageable.getPageNumber(),
+        pageable.getPageSize(),
+        pageable.getSort().and(Sort.by(Sort.Direction.ASC, "id")));
   }
 }
