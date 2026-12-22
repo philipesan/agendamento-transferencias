@@ -3,11 +3,11 @@ package com.seguradora.financeiro.agendamentos.exception;
 import lombok.Getter;
 
 @Getter
-public class AccountNumberNotFound extends RuntimeException {
+public class AccountNumberNotFoundException extends RuntimeException {
 
     private final String accountNumber;
 
-    public AccountNumberNotFound(String accountNumber) {
+    public AccountNumberNotFoundException(String accountNumber) {
         super("Account Not Found: " + accountNumber);
         this.accountNumber = accountNumber;
     }
