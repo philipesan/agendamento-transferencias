@@ -277,16 +277,16 @@ Não há uma suíte automatizada de testes de componentes frontend configurada a
 | `npm run preview` | executa uma prévia do build de produção |
 | `npx eslint src` | verifica o código-fonte com ESLint |
 
-### Uso de LLMs
+## Uso de LLMs
 
-## Workflow Utilizado
+### Workflow Utilizado
 Foram utilizadas LLMs para auxiliar na codificação do projeto de forma executiva e consultiva, para automatizar tarefas repetitivas, consultar dúvidas e elaborar documentação.
 
 O Workflow de atividade com LLM foi o seguinte:
 - Primeira Etapa: Criar um documento de especificação, e um protótipo da tela a ser criada, neste documento de especificação foram delineadas quais escolhas arquiteturais e técnicas seriam feitas, como por exemplo, estrutura do banco de dados, parametrização das taxas, stack de tecnologia, etc.
 - Segunda Etapa: Implementação do Backend: A Implementação do Backend foi feita majoritariamente a mão, com LLMs sendo utilizados de forma pontual para paralelização de atividades ou eliminação de tarefas repetitivas (como por exemplo, criar DTOs, Interfaces de Services, etc).
-- Terceira Etapa: Implementaçao do Frontend, nesta etapa o desenvolvimento foi feito majoritariamente de forma agentica, utilizando os documentos de especificação e protótipos elaborados préviamente, cada feature foi implementada de forma sequencial, onde foi realizado um code review da atividade automatizada e um refinamento da qualidade do código, após o ciclo de desenvolvimento, cada feature foi etstada e validada manualmente para garantir o seu funcionamento adequado e sua adequação as diretrizes arquiteturais definidas préviamente.
+- Terceira Etapa: Implementaçao do Frontend, nesta etapa o desenvolvimento foi feito majoritariamente de forma agentica, utilizando os documentos de especificação e protótipos elaborados préviamente, cada feature foi implementada de forma sequencial, onde foi realizado um code review da atividade automatizada e um refinamento da qualidade do código, após o ciclo de desenvolvimento, cada feature foi testada e validada manualmente para garantir o seu funcionamento, aderência aos requisitos e sua adequação as diretrizes arquiteturais definidas préviamente.
 - Quarta Etapa: Testes de Integração e Aceitação e elaboração do Readme, após a implementação, todos os requisitos foram validados individualmente de acordo com os requisitos exigidos, após isso, o documento de ReadMe foi elaborado, consolidando os resultados do desenvolvimento e a documentação arquitetural levantada.
 
-## O Que não foi feito
+### O Que não foi feito
 A ponto de preservar o cárater do desafio, não foram utilizadas técnicas como Spec Driven Development, ou utilizadas ferramentas como AI-DLC ou BMAD, pois permitem que a implementação do software seja feita de forma que abstraia o desenvolvedor do processo técnico, focando apenas no arquitetural e requisitos, também não foi realizado Vibe Coding da Solução, cada feature foi cautelosamente implementada, utilizando a IA como um Consultor e uma ferramenta de Intelisense e Pair Programming.
